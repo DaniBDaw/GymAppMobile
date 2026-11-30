@@ -16,6 +16,7 @@ import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -27,6 +28,7 @@ import es.elorrieta.app.gym_app.R
 import es.elorrieta.app.gym_app.database.AppDatabase
 import es.elorrieta.app.gym_app.database.WorkoutEntity
 import es.elorrieta.app.gym_app.temp.TempDatosPrueba
+import es.elorrieta.app.gym_app.util.MenuInferior
 import es.elorrieta.app.gym_app.util.Niveles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -58,6 +60,11 @@ class EjerciciosFragment : Fragment() {
         EjerciciosAdapter(mutableListOf(), object : EjerciciosAdapter.EjercicioListener {
             override fun alPulsarEjercicio(item: EjercicioItem) {
                 // Paso 9: abrir el detalle del ejercicio
+                MenuInferior.abrirSubpantalla(
+                    requireActivity() as AppCompatActivity,
+                    SeriesFragment.nuevaInstancia(item.ejercicio.id)
+                )
+
             }
 
             override fun alMarcarEjercicio(item: EjercicioItem, marcado: Boolean) {
