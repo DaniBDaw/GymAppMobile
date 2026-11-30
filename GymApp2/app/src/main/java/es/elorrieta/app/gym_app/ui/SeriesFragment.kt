@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
-import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -152,12 +151,6 @@ class SeriesFragment : Fragment() {
         view.findViewById<TextView>(R.id.txtResumenEjercicio).text =
             getString(R.string.ejercicio_resumen, listaSeries.size, minutosTotales)
 
-        val completados = if (ejercicio.isCompletado) 1 else 0
-        view.findViewById<TextView>(R.id.txtProgreso).text =
-            getString(R.string.ejercicios_progreso, completados, 1)
-
-        val barra = view.findViewById<ProgressBar>(R.id.barraProgreso)
-        barra.progress = if (ejercicio.isCompletado) 100 else 0
 
         val txtSinSeries = view.findViewById<TextView>(R.id.txtSinSeries)
         if (listaSeries.isEmpty()) {
