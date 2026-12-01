@@ -60,7 +60,8 @@ class EjerciciosAdapter(
         val contexto = holder.itemView.context
 
         holder.txtNombre.text = item.ejercicio.nombre
-        holder.txtInfo.text = contexto.getString(R.string.ejercicio_resumen, item.numSeries, item.minutos)
+        holder.txtInfo.text =
+            contexto.getString(R.string.ejercicio_resumen, item.numSeries, item.minutos)
         holder.franjaNivel.setBackgroundColor(colorNivel)
         holder.chkCompletado.isChecked = item.ejercicio.isCompletado
 

@@ -87,6 +87,12 @@
     <string name="completar_ejercicio">Marcar como completado</string>
     <string name="desmarcar_ejercicio">Desmarcar</string>
 
+    <!-- Series -->
+    <string name="series_titulo">Series</string>
+    <string name="serie_resumen">%1$d reps · %2$d s</string>
+
+
+
     <!-- Perfil -->
     <string name="perfil_titulo">Perfil</string>
     <string name="perfil_datos">Datos personales</string>
@@ -168,4 +174,6 @@
 
     <string name="login_bienvenido">Bienvenido, %1$s</string>
     <string name="login_bienvenido_entrenador">Bienvenido entrenador, %1$s</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
