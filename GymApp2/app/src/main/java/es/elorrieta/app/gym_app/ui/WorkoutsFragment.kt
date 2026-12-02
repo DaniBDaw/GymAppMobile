@@ -70,6 +70,14 @@ class WorkoutsFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_workouts, container, false)
 
+        // Flecha: volvemos a la pantalla de antes (Workouts)
+        val btnVolver = view.findViewById<ImageView>(R.id.btnVolver)
+        btnVolver.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View) {
+                MenuInferior.mostrarLogin(requireActivity() as AppCompatActivity)
+            }
+        })
+
         // RecyclerView en vertical con nuestro adapter
         val recycler = view.findViewById<RecyclerView>(R.id.recyclerWorkouts)
         recycler.layoutManager = LinearLayoutManager(requireContext())
@@ -80,6 +88,8 @@ class WorkoutsFragment : Fragment() {
 
         return view
     }
+
+
 
     // ---------------- CARGAR DATOS ----------------
 

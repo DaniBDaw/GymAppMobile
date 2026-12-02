@@ -86,6 +86,11 @@
     <string name="completar_ejercicio">Mark as completed</string>
     <string name="desmarcar_ejercicio">Unmark</string>
 
+    <!-- Series -->
+    <string name="series_titulo">Sets</string>
+    <string name="serie_resumen">%1$d reps · %2$d s</string>
+
+
     <!-- Perfil -->
     <string name="perfil_titulo">Profile</string>
     <string name="perfil_datos">Personal details</string>

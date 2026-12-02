@@ -86,6 +86,10 @@
     <string name="completar_ejercicio">დასრულებულად მონიშვნა</string>
     <string name="desmarcar_ejercicio">მონიშვნის მოხსნა</string>
 
+    <!--Series -->
+    <string name="series_titulo">მისვლები</string>
+    <string name="serie_resumen">%1$d გამეორება · %2$d წმ</string>
+
     <!-- Perfil -->
     <string name="perfil_titulo">პროფილი</string>
     <string name="perfil_datos">პირადი მონაცემები</string>

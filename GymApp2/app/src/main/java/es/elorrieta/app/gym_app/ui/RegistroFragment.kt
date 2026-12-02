@@ -44,7 +44,6 @@ class RegistroFragment : Fragment() {
     private var fotoTomada: Bitmap? = null
 
     // Callback: la cámara devuelve la foto
-    // Callback: la cámara devuelve la foto
     private val abrirCamara = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap: Bitmap? ->
         if (bitmap != null) {
             fotoTomada = bitmap
