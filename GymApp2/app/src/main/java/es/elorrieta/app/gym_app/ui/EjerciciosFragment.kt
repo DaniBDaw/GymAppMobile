@@ -201,10 +201,12 @@ class EjerciciosFragment : Fragment() {
 
     // Repinta la lista (filtrada por el buscador) y el estado
     private fun refrescarLista() {
-        // Solo los ejercicios cuyo nombre contiene el texto buscado
+        // Busca en el nombre y en la descripción (tipo) del ejercicio
+        val texto = textoBusqueda.lowercase()
         val listaFiltrada = mutableListOf<EjercicioItem>()
         for (item in listaEjercicios) {
-            if (item.ejercicio.nombre.lowercase().contains(textoBusqueda.lowercase())) {
+            if (item.ejercicio.nombre.lowercase().contains(texto)
+                || item.ejercicio.desc.lowercase().contains(texto)) {
                 listaFiltrada.add(item)
             }
         }
