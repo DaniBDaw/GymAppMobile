@@ -16,6 +16,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import es.elorrieta.app.gym_app.util.MenuInferior
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -56,7 +58,11 @@ class EntrenadorFragment : Fragment() {
     // Adapter de la lista; aquí recibimos los clics
     private val adaptador = EntrenadorAdapter(mutableListOf(), object : EntrenadorAdapter.FilaListener {
         override fun alPulsar(fila: FilaEntrenador) {
-            // Paso 6: abrir la gestión de ejercicios de este workout
+            // Abrimos la gestión de ejercicios de este workout
+            MenuInferior.abrirSubpantalla(
+                requireActivity() as AppCompatActivity,
+                EntrenadorEjerciciosFragment.nuevaInstancia(fila.id)
+            )
         }
 
         override fun alEditar(fila: FilaEntrenador) {
