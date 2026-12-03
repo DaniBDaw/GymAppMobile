@@ -166,4 +166,38 @@
 
     <string name="login_bienvenido">Welcome, %1$s</string>
     <string name="login_bienvenido_entrenador">Welcome trainer, %1$s</string>
+
+    <!-- EXTRAS -->
+    <!-- EXTRAS -->
+    <!-- EXTRAS -->
+
+
+    <!-- Home -->
+    <string name="home_bienvenido">Welcome!</string>
+    <string name="home_completados">Completed workouts</string>
+    <string name="home_tiempo">Total training time</string>
+    <string name="home_tiempo_h">%1$dh %2$dm</string>
+    <string name="home_tiempo_m">%1$dm</string>
+    <string name="home_nivel">Level</string>
+    <string name="home_tu">You</string>
+    <string name="home_recomendado">Recommended workout</string>
+    <string name="home_duracion">Duration: %1$d min</string>
+    <string name="home_ejercicios">Exercises: %1$d</string>
+    <string name="home_todo_completado">You\'ve completed everything! 💪</string>
+
+    <!-- Home: tip of the day and continue -->
+    <string name="home_consejo">Tip of the day</string>
+    <string name="home_continuar">Pick up where you left off</string>
+    <string name="home_progreso_ejercicios">%1$d/%2$d exercises</string>
+
+    <string-array name="consejos_home">
+        <item>Drink water before, during and after training.</item>
+        <item>Warm up for 5–10 minutes before you start.</item>
+        <item>Sleep is training too: aim for 7–8 hours.</item>
+        <item>Technique matters more than weight.</item>
+        <item>Rest 48–72 hours before training the same muscle again.</item>
+        <item>Stretch when you finish to recover better.</item>
+        <item>Consistency beats intensity: a little every day beats a lot one day.</item>
+        <item>Breathe: exhale when you push.</item>
+    </string-array>
 </resources>

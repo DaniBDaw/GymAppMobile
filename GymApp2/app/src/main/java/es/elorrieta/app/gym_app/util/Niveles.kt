@@ -21,6 +21,15 @@ object Niveles {
         R.color.nivel_experto
     )
 
+    // Versión clara de cada color (fondo de la tarjeta recomendada en Home)
+    val coloresClaros = intArrayOf(
+        R.color.nivel_novato_claro,
+        R.color.nivel_principiante_claro,
+        R.color.nivel_intermedio_claro,
+        R.color.nivel_avanzado_claro,
+        R.color.nivel_experto_claro
+    )
+
     // Por si viene un número raro, lo dejamos entre 0 y 4
     fun posicion(nivel: Int): Int {
         if (nivel < 0) {

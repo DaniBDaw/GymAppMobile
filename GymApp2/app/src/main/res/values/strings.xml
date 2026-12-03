@@ -176,4 +176,39 @@
     <string name="login_bienvenido_entrenador">Bienvenido entrenador, %1$s</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- EXTRAS -->
+    <!-- EXTRAS -->
+    <!-- EXTRAS -->
+
+    <!-- Home -->
+    <string name="home_bienvenido">¡Bienvenido!</string>
+    <string name="home_completados">Workouts completados</string>
+    <string name="home_tiempo">Total tiempo entrenado</string>
+    <string name="home_tiempo_h">%1$dh %2$dm</string>
+    <string name="home_tiempo_m">%1$dm</string>
+    <string name="home_nivel">Nivel</string>
+    <string name="home_tu">Tú</string>
+    <string name="home_recomendado">Workout recomendado</string>
+    <string name="home_duracion">Duración: %1$d min</string>
+    <string name="home_ejercicios">Ejercicios: %1$d</string>
+    <string name="home_todo_completado">¡Lo has completado todo! 💪</string>
+
+
+    <!-- Home: consejo del día y continuar -->
+    <string name="home_consejo">Consejo del día</string>
+    <string name="home_continuar">Continúa donde lo dejaste</string>
+    <string name="home_progreso_ejercicios">%1$d/%2$d ejercicios</string>
+
+    <string-array name="consejos_home">
+        <item>Bebe agua antes, durante y después de entrenar.</item>
+        <item>Calienta 5–10 minutos antes de empezar.</item>
+        <item>Dormir bien también es entrenar: intenta dormir 7–8 horas.</item>
+        <item>La técnica es más importante que el peso.</item>
+        <item>Descansa 48–72 horas antes de volver a entrenar el mismo músculo.</item>
+        <item>Estira al terminar para recuperarte mejor.</item>
+        <item>La constancia gana a la intensidad: mejor poco cada día que mucho un día.</item>
+        <item>Respira: suelta el aire al hacer fuerza.</item>
+    </string-array>
+
 </resources>

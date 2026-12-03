@@ -165,4 +165,39 @@
 
     <string name="login_bienvenido">მოგესალმებით, %1$s</string>
     <string name="login_bienvenido_entrenador">მოგესალმებით მწვრთნელო, %1$s</string>
+
+
+    <!-- EXTRAS -->
+    <!-- EXTRAS -->
+    <!-- EXTRAS -->
+
+
+    <!-- Home -->
+    <string name="home_bienvenido">მოგესალმებით!</string>
+    <string name="home_completados">დასრულებული ვარჯიშები</string>
+    <string name="home_tiempo">ვარჯიშის ჯამური დრო</string>
+    <string name="home_tiempo_h">%1$dსთ %2$dწთ</string>
+    <string name="home_tiempo_m">%1$dწთ</string>
+    <string name="home_nivel">დონე</string>
+    <string name="home_tu">შენ</string>
+    <string name="home_recomendado">რეკომენდებული ვარჯიში</string>
+    <string name="home_duracion">ხანგრძლივობა: %1$d წთ</string>
+    <string name="home_ejercicios">სავარჯიშოები: %1$d</string>
+    <string name="home_todo_completado">ყველაფერი დაასრულე! 💪</string>
+
+    <!-- Home: დღის რჩევა და გაგრძელება -->
+    <string name="home_consejo">დღის რჩევა</string>
+    <string name="home_continuar">გააგრძელე, სადაც გაჩერდი</string>
+    <string name="home_progreso_ejercicios">%1$d/%2$d სავარჯიშო</string>
+
+    <string-array name="consejos_home">
+        <item>დალიე წყალი ვარჯიშამდე, ვარჯიშისას და ვარჯიშის შემდეგ.</item>
+        <item>დაწყებამდე 5–10 წუთი გაითბე.</item>
+        <item>კარგი ძილიც ვარჯიშია: ეცადე, 7–8 საათი გეძინოს.</item>
+        <item>ტექნიკა წონაზე მნიშვნელოვანია.</item>
+        <item>ერთსა და იმავე კუნთს 48–72 საათი დაასვენე.</item>
+        <item>ვარჯიშის ბოლოს გაიწელე, რომ უკეთ აღდგე.</item>
+        <item>მუდმივობა ინტენსივობას სჯობს: ყოველდღე ცოტა სჯობს ერთ დღეს ბევრს.</item>
+        <item>ისუნთქე: ძალის გამოყენებისას ამოისუნთქე.</item>
+    </string-array>
 </resources>

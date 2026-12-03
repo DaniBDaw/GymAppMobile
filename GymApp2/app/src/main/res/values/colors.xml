@@ -25,4 +25,18 @@
 
     <color name="boton_principal">#000000</color>
     <color name="boton_principal_texto">#FFFFFF</color>
+
+
+    <!-- Versión clara de cada nivel (fondo de la tarjeta recomendada) -->
+    <color name="nivel_novato_claro">#D6E2F5</color>
+    <color name="nivel_principiante_claro">#D4EDDF</color>
+    <color name="nivel_intermedio_claro">#F5E8C4</color>
+    <color name="nivel_avanzado_claro">#F8D3D9</color>
+    <color name="nivel_experto_claro">#E6D6F3</color>
+
+    <!-- Texto oscuro para tarjetas con fondo claro -->
+    <color name="texto_tarjeta_clara">#141414</color>
+
+    <!-- Acento amarillo del consejo del día -->
+    <color name="consejo_acento">#FFD54F</color>
 </resources>
