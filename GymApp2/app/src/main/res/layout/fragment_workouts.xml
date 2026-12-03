@@ -76,6 +76,16 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp" />
 
+        <!-- Solo lo ve el entrenador -->
+        <Button
+            android:id="@+id/btnEntrenador"
+            style="@style/Boton.Blanco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/workouts_entrenador"
+            android:visibility="gone" />
+
         <!-- Filtro por nivel: TODOS + los 5 niveles -->
         <HorizontalScrollView
             android:layout_width="match_parent"

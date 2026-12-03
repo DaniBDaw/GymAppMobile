@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/fondo_tarjeta"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal">
+
+    <!-- Franja de color del nivel -->
+    <View
+        android:id="@+id/franjaFila"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:background="@color/nivel_novato" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/txtTituloFila"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/righteous"
+            android:textColor="@color/texto_principal"
+            android:textSize="15sp"
+            app:fontFamily="@font/righteous" />
+
+        <TextView
+            android:id="@+id/txtSubtituloFila"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/texto_secundario"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Editar -->
+    <ImageView
+        android:id="@+id/btnEditarFila"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:contentDescription="@string/editar"
+        android:padding="11dp"
+        android:src="@drawable/ic_editar"
+        app:tint="@color/texto_principal" />
+
+    <!-- Borrar -->
+    <ImageView
+        android:id="@+id/btnBorrarFila"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@string/borrar"
+        android:padding="11dp"
+        android:src="@drawable/ic_borrar"
+        app:tint="@color/error" />
+</LinearLayout>

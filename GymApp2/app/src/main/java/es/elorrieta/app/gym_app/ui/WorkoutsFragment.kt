@@ -9,6 +9,7 @@ package es.elorrieta.app.gym_app.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.widget.Button
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
@@ -150,6 +151,7 @@ class WorkoutsFragment : Fragment() {
     // ---------------- PINTAR ----------------
 
     // Cabecera: nivel del usuario con su color
+    // Cabecera: nivel del usuario con su color
     private fun mostrarNivelUsuario(view: View, usuario: UsuarioEntity) {
         val posicion = Niveles.posicion(usuario.nivel)
         val color = ContextCompat.getColor(requireContext(), Niveles.colores[posicion])
@@ -158,7 +160,22 @@ class WorkoutsFragment : Fragment() {
         txtNivel.setText(Niveles.nombres[posicion])
         txtNivel.setTextColor(color)
         view.findViewById<ImageView>(R.id.imgNivelUsuario).setColorFilter(color)
+
+        // Botón "Modo entrenador": solo visible si el usuario es entrenador
+        val btnEntrenador = view.findViewById<Button>(R.id.btnEntrenador)
+        if (usuario.isEntrenador) {
+            btnEntrenador.visibility = View.VISIBLE
+            btnEntrenador.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View) {
+                    MenuInferior.abrirSubpantalla(requireActivity() as AppCompatActivity, EntrenadorFragment())
+                }
+            })
+        } else {
+            btnEntrenador.visibility = View.GONE
+        }
     }
+
+
 
     // Aplica el filtro y repinta la lista
     private fun refrescarLista() {
