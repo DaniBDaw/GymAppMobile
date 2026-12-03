@@ -112,7 +112,6 @@
     <string name="no_editable">არარედაქტირებადი</string>
 
     <!-- Completados -->
-    <string name="completados_titulo">დასრულებული</string>
     <string name="completados_subtitulo">თქვენი ვარჯიშების ისტორია</string>
     <string name="completados_workouts">ვარჯიშები</string>
     <string name="completados_tiempo">დრო</string>
@@ -120,7 +119,6 @@
     <string name="filtro_semana">კვირა</string>
     <string name="filtro_mes">თვე</string>
     <string name="filtro_todo">ყველა</string>
-    <string name="completados_vacio">ჯერ არცერთი ვარჯიში არ დაგისრულებიათ</string>
 
     <!-- Entrenador -->
     <string name="entrenador_titulo">მწვრთნელი</string>
@@ -200,4 +198,15 @@
         <item>მუდმივობა ინტენსივობას სჯობს: ყოველდღე ცოტა სჯობს ერთ დღეს ბევრს.</item>
         <item>ისუნთქე: ძალის გამოყენებისას ამოისუნთქე.</item>
     </string-array>
+
+
+    <!-- Completados (ისტორია) -->
+    <string name="completados_titulo">დასრულებული</string>
+    <string name="completados_resumen">%1$d ვარჯიში · %2$d წთ</string>
+    <string name="completados_todos">ყველა</string>
+    <string name="completados_detalle">%1$d წთ · %2$d სავარჯიშო</string>
+    <string name="completados_vacio">ჯერ არცერთი ვარჯიში არ დაგისრულებია</string>
+    <string name="completados_vacio_sub">დაასრულე ერთი და აქ გამოჩნდება 💪</string>
+
+    <string name="menu_tema">თემის შეცვლა</string>
 </resources>

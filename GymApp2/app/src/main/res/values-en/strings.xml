@@ -113,7 +113,6 @@
     <string name="no_editable">Not editable</string>
 
     <!-- Completados -->
-    <string name="completados_titulo">Completed</string>
     <string name="completados_subtitulo">Your workout history</string>
     <string name="completados_workouts">Workouts</string>
     <string name="completados_tiempo">Time</string>
@@ -121,7 +120,6 @@
     <string name="filtro_semana">Week</string>
     <string name="filtro_mes">Month</string>
     <string name="filtro_todo">All</string>
-    <string name="completados_vacio">You haven\'t completed any workout yet</string>
 
     <!-- Entrenador -->
     <string name="entrenador_titulo">Trainer</string>
@@ -200,4 +198,14 @@
         <item>Consistency beats intensity: a little every day beats a lot one day.</item>
         <item>Breathe: exhale when you push.</item>
     </string-array>
+
+    <!-- Completados (history) -->
+    <string name="completados_titulo">Completed</string>
+    <string name="completados_resumen">%1$d workouts · %2$d min</string>
+    <string name="completados_todos">All</string>
+    <string name="completados_detalle">%1$d min · %2$d exercises</string>
+    <string name="completados_vacio">You haven\'t completed any workouts yet</string>
+    <string name="completados_vacio_sub">Finish one and it will show up here 💪</string>
+
+    <string name="menu_tema">Change theme</string>
 </resources>

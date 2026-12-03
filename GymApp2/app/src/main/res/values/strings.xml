@@ -121,7 +121,6 @@
     <string name="idioma_cod_ka" translatable="false">KA</string>
 
     <!-- Completados -->
-    <string name="completados_titulo">Completados</string>
     <string name="completados_subtitulo">Tu historial de entrenamientos</string>
     <string name="completados_workouts">Workouts</string>
     <string name="completados_tiempo">Tiempo</string>
@@ -129,7 +128,6 @@
     <string name="filtro_semana">Semana</string>
     <string name="filtro_mes">Mes</string>
     <string name="filtro_todo">Todo</string>
-    <string name="completados_vacio">Aún no has completado ningún workout</string>
 
     <!-- Entrenador -->
     <string name="entrenador_titulo">Entrenador</string>
@@ -211,4 +209,15 @@
         <item>Respira: suelta el aire al hacer fuerza.</item>
     </string-array>
 
+
+    <!-- Completados (historial) -->
+    <string name="completados_titulo">Completados</string>
+    <string name="completados_resumen">%1$d workouts · %2$d min</string>
+    <string name="completados_todos">Todos</string>
+    <string name="completados_detalle">%1$d min · %2$d ejercicios</string>
+    <string name="completados_vacio">Aún no has completado ningún workout</string>
+    <string name="completados_vacio_sub">Termina uno y aparecerá aquí 💪</string>
+
+
+    <string name="menu_tema">Cambiar tema</string>
 </resources>

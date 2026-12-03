@@ -1,17 +1,25 @@
+// =====================================================================
+// MenuInferior
+// Controla el menú inferior y la navegación entre Fragments (Unique Activity):
+//  - mostrar(): cambia de pestaña (Home, Completados, Workouts, Perfil)
+//  - abrirSubpantalla(): abre una pantalla hija con "atrás" (Ejercicios...)
+//  - mostrarLogin(): enseña el Login sin menú
+//  - Pinta el icono activo, su punto debajo y el botón de tema (sol / luna)
+// =====================================================================
 package es.elorrieta.app.gym_app.util
 
-import es.elorrieta.app.gym_app.ui.WorkoutsFragment
 import android.view.View
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import es.elorrieta.app.gym_app.R
 import es.elorrieta.app.gym_app.ui.CompletadosFragment
 import es.elorrieta.app.gym_app.ui.HomeFragment
-import es.elorrieta.app.gym_app.ui.PerfilFragment
-import es.elorrieta.app.gym_app.R
 import es.elorrieta.app.gym_app.ui.LoginFragment
+import es.elorrieta.app.gym_app.ui.PerfilFragment
+import es.elorrieta.app.gym_app.ui.WorkoutsFragment
 
 object MenuInferior {
 
@@ -27,12 +35,13 @@ object MenuInferior {
     var pantallaActual = HOME
     var pantallaAnterior = HOME
 
-    // Se llama una vez desde MainActivity
+    // Se llama desde MainActivity (también cuando se recrea al cambiar el tema)
     fun configurar(activity: AppCompatActivity) {
         val btnHome = activity.findViewById<ImageView>(R.id.btnMenuHome)
         val btnCompletados = activity.findViewById<ImageView>(R.id.btnMenuCompletados)
         val btnWorkouts = activity.findViewById<ImageView>(R.id.btnMenuWorkouts)
         val btnPerfil = activity.findViewById<ImageView>(R.id.btnMenuPerfil)
+        val btnTema = activity.findViewById<ImageView>(R.id.btnMenuTema)
 
         btnHome.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View) {
@@ -58,8 +67,23 @@ object MenuInferior {
             }
         })
 
+        // Botón de tema: cambia entre claro y oscuro y lo guarda
+        btnTema.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View) {
+                val nuevoTema: String
+                if (Ajustes.leerTema(activity) == Ajustes.TEMA_OSCURO) {
+                    nuevoTema = Ajustes.TEMA_CLARO
+                } else {
+                    nuevoTema = Ajustes.TEMA_OSCURO
+                }
+                Ajustes.guardarTema(activity, nuevoTema)
+                Ajustes.aplicarTema(nuevoTema)   // Android recrea la Activity sola
+            }
+        })
+
         mostrarMenu(activity, pantallaActual != LOGIN)
         actualizarIconos(activity)
+        pintarBotonTema(activity)
     }
 
     // Cambia el Fragment que se ve en el contenedor
@@ -132,16 +156,28 @@ object MenuInferior {
     fun actualizarIconos(activity: AppCompatActivity) {
         val btnHome = activity.findViewById<ImageView>(R.id.btnMenuHome)
         val btnCompletados = activity.findViewById<ImageView>(R.id.btnMenuCompletados)
+        val btnPerfil = activity.findViewById<ImageView>(R.id.btnMenuPerfil)
         val puntoHome = activity.findViewById<ImageView>(R.id.puntoHome)
         val puntoCompletados = activity.findViewById<ImageView>(R.id.puntoCompletados)
         val puntoPerfil = activity.findViewById<ImageView>(R.id.puntoPerfil)
 
         pintar(activity, btnHome, pantallaActual == HOME)
         pintar(activity, btnCompletados, pantallaActual == COMPLETADOS)
+        pintar(activity, btnPerfil, pantallaActual == PERFIL)
 
         mostrarPunto(puntoHome, pantallaActual == HOME)
         mostrarPunto(puntoCompletados, pantallaActual == COMPLETADOS)
         mostrarPunto(puntoPerfil, pantallaActual == PERFIL)
+    }
+
+    // Sol si estamos en oscuro (para pasar a claro), luna si estamos en claro
+    private fun pintarBotonTema(activity: AppCompatActivity) {
+        val btnTema = activity.findViewById<ImageView>(R.id.btnMenuTema)
+        if (Ajustes.leerTema(activity) == Ajustes.TEMA_OSCURO) {
+            btnTema.setImageResource(R.drawable.ic_sol)
+        } else {
+            btnTema.setImageResource(R.drawable.ic_luna)
+        }
     }
 
     private fun pintar(activity: AppCompatActivity, boton: ImageView, activo: Boolean) {
