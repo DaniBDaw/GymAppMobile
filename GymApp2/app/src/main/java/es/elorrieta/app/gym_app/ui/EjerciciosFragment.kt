@@ -1,17 +1,24 @@
+// =====================================================================
+// EjerciciosFragment
+// Ejercicios de un workout (el id llega en un Bundle desde Workouts/Home/Completados):
+//  - Cabecera con nombre, nivel, resumen y botón de vídeo (Intent a YouTube)
+//  - RecyclerView ordenado por "orden" con buscador por nombre
+//  - Marcar/desmarcar ejercicios y el workout entero → recalcula el nivel
+//  - Pulsar un ejercicio abre sus series (SeriesFragment)
+// =====================================================================
 package es.elorrieta.app.gym_app.ui
 
-import es.elorrieta.app.gym_app.util.Progreso
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.widget.EditText
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -22,14 +29,14 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import es.elorrieta.app.gym_app.ui.adapter.EjercicioItem
-import es.elorrieta.app.gym_app.ui.adapter.EjerciciosAdapter
 import es.elorrieta.app.gym_app.R
 import es.elorrieta.app.gym_app.database.AppDatabase
 import es.elorrieta.app.gym_app.database.WorkoutEntity
-import es.elorrieta.app.gym_app.temp.TempDatosPrueba
+import es.elorrieta.app.gym_app.ui.adapter.EjercicioItem
+import es.elorrieta.app.gym_app.ui.adapter.EjerciciosAdapter
 import es.elorrieta.app.gym_app.util.MenuInferior
 import es.elorrieta.app.gym_app.util.Niveles
+import es.elorrieta.app.gym_app.util.Progreso
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -55,16 +62,14 @@ class EjerciciosFragment : Fragment() {
     private var textoBusqueda = ""
 
     // Adapter de la lista; aquí recibimos los clics de cada tarjeta
-    // Adapter de la lista; aquí recibimos los clics de cada tarjeta
     private val adaptador =
         EjerciciosAdapter(mutableListOf(), object : EjerciciosAdapter.EjercicioListener {
             override fun alPulsarEjercicio(item: EjercicioItem) {
-                // Paso 9: abrir el detalle del ejercicio
+                // Abre las series de ese ejercicio
                 MenuInferior.abrirSubpantalla(
                     requireActivity() as AppCompatActivity,
                     SeriesFragment.nuevaInstancia(item.ejercicio.id)
                 )
-
             }
 
             override fun alMarcarEjercicio(item: EjercicioItem, marcado: Boolean) {
@@ -79,7 +84,7 @@ class EjerciciosFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_ejercicios, container, false)
 
-        // Flecha: volvemos a la pantalla de antes (Workouts)
+        // Flecha: volvemos a la pantalla de antes
         val btnVolver = view.findViewById<ImageView>(R.id.btnVolver)
         btnVolver.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View) {
@@ -119,21 +124,6 @@ class EjerciciosFragment : Fragment() {
                 workout = db.workoutDao().getWorkoutById(idWorkout)
             }
 
-            // TODO TEMP: si no nos pasan workout, cogemos el primero del usuario
-            if (workout == null) {
-                val usuario = TempDatosPrueba.obtenerUsuario(contexto)
-                if (usuario != null) {
-                    var workouts = db.workoutDao().getWorkoutUser(usuario.id)
-                    if (workouts.isEmpty()) {
-                        TempDatosPrueba.crearWorkouts(contexto, usuario.id)
-                        workouts = db.workoutDao().getWorkoutUser(usuario.id)
-                    }
-                    if (workouts.isNotEmpty()) {
-                        workout = workouts[0]
-                    }
-                }
-            }
-
             // Ejercicios del workout, ordenados por su campo "orden"
             val items = mutableListOf<EjercicioItem>()
             if (workout != null) {
@@ -155,7 +145,9 @@ class EjerciciosFragment : Fragment() {
             // Volvemos al hilo principal para pintar
             launch(Dispatchers.Main) {
                 if (workoutEncontrado == null) {
+                    // No existe ese workout: avisamos y volvemos atrás
                     mostrarMensaje(R.string.error_sin_workouts)
+                    parentFragmentManager.popBackStack()
                 } else {
                     workoutActual = workoutEncontrado
                     listaEjercicios = items
@@ -191,7 +183,6 @@ class EjerciciosFragment : Fragment() {
         view.findViewById<TextView>(R.id.txtResumenWorkout).text =
             getString(R.string.workout_resumen, nombreNivel, listaEjercicios.size, minutosTotales)
 
-        // Botón de vídeo solo si el workout tiene vídeo
         // Botón de vídeo solo si el workout tiene vídeo
         val btnVideo = view.findViewById<Button>(R.id.btnVideo)
         if (workout.video.isEmpty()) {
@@ -285,7 +276,6 @@ class EjerciciosFragment : Fragment() {
             btnDesmarcar.visibility = View.GONE
         }
     }
-
 
     // ---------------- MARCAR / DESMARCAR ----------------
 
@@ -382,5 +372,4 @@ class EjerciciosFragment : Fragment() {
             mostrarMensaje(R.string.error_sin_navegador)
         }
     }
-
 }

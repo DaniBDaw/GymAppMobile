@@ -1,3 +1,11 @@
+// =====================================================================
+// PerfilFragment
+// Perfil del usuario logueado (accesible desde el menú inferior):
+//  - Ver y modificar nombre, apellidos, fecha y contraseña (doble comprobación) en ROOM
+//  - Foto con la cámara (permiso en tiempo de ejecución) o silueta si no hay
+//  - Tema (claro/oscuro) e idioma (ES/EN/KA) guardados en SharedPreferences
+//  - Flecha para volver a la pantalla anterior
+// =====================================================================
 package es.elorrieta.app.gym_app.ui
 
 import android.Manifest
@@ -29,6 +37,7 @@ import es.elorrieta.app.gym_app.database.AppDatabase
 import es.elorrieta.app.gym_app.database.UsuarioEntity
 import es.elorrieta.app.gym_app.util.Ajustes
 import es.elorrieta.app.gym_app.util.MenuInferior
+import es.elorrieta.app.gym_app.util.Niveles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.File
@@ -39,22 +48,6 @@ class PerfilFragment : Fragment() {
 
     // Usuario que estamos viendo / editando
     private var usuarioActual: UsuarioEntity? = null
-
-    // Nombre y color de cada nivel (0 Novato ... 4 Experto)
-    private val nombresNivel = arrayOf(
-        R.string.nivel_novato,
-        R.string.nivel_principiante,
-        R.string.nivel_intermedio,
-        R.string.nivel_avanzado,
-        R.string.nivel_experto
-    )
-    private val coloresNivel = arrayOf(
-        R.color.nivel_novato,
-        R.color.nivel_principiante,
-        R.color.nivel_intermedio,
-        R.color.nivel_avanzado,
-        R.color.nivel_experto
-    )
 
     // Callback: respuesta del usuario al pedirle permiso de cámara
     private val lanzadorPermiso = registerForActivityResult(
@@ -148,23 +141,15 @@ class PerfilFragment : Fragment() {
     }
 
     private fun mostrarNivel(view: View, nivel: Int) {
-        // Por si viene un número raro, lo dejamos entre 0 y 4
-        var posicion = nivel
-        if (posicion < 0) {
-            posicion = 0
-        }
-        if (posicion > 4) {
-            posicion = 4
-        }
-
-        val color = ContextCompat.getColor(requireContext(), coloresNivel[posicion])
+        // Niveles.posicion deja el número entre 0 y 4
+        val posicion = Niveles.posicion(nivel)
+        val color = ContextCompat.getColor(requireContext(), Niveles.colores[posicion])
 
         val txtNivel = view.findViewById<TextView>(R.id.txtNivel)
-        txtNivel.setText(nombresNivel[posicion])
+        txtNivel.setText(Niveles.nombres[posicion])
         txtNivel.setTextColor(color)
 
-        val imgNivel = view.findViewById<ImageView>(R.id.imgNivel)
-        imgNivel.setColorFilter(color)
+        view.findViewById<ImageView>(R.id.imgNivel).setColorFilter(color)
     }
 
     // ---------------- FOTO ----------------
