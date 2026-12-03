@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo_pantalla"
@@ -31,7 +32,7 @@
             android:textSize="28sp"
             app:fontFamily="@font/righteous" />
 
-        <!-- Barra de pasos: (1) — (2) — (3) -->
+        <!-- Barra de pasos: (1) — (2) — (3). Los números no se traducen -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,7 +49,8 @@
                 android:text="1"
                 android:textColor="@color/boton_principal_texto"
                 android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
 
             <View
                 android:layout_width="0dp"
@@ -65,7 +67,8 @@
                 android:text="2"
                 android:textColor="@color/texto_principal"
                 android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
 
             <View
                 android:layout_width="0dp"
@@ -82,7 +85,8 @@
                 android:text="3"
                 android:textColor="@color/texto_principal"
                 android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
         </LinearLayout>
 
         <!-- PASO 1: nombre, apellidos, fecha -->
